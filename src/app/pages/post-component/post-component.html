@@ -1,0 +1,46 @@
+<main>
+  <section class="comments-container">
+
+    <h1>Registro de comentarios</h1>
+
+    <div class="search-box">
+        <input type="text" placeholder="Buscar comentario" [(ngModel)]="buscarPorText">
+        <button (click)="filtroPosts()">
+        Buscar
+    </button>
+
+    <button (click)="LimpiarText()">
+        Limpiar
+    </button>
+    </div>
+    <div class="comments-grid">
+
+      @for (post of filtroPost; track post.id) {
+
+        <article class="comment-card">
+
+          <h2>Comment #{{ post.id }}</h2>
+
+          <p>
+            <strong>Name:</strong>
+            {{ post.name }}
+          </p>
+
+          <p>
+            <strong>Email:</strong>
+            {{ post.email }}
+          </p>
+
+          <p>
+            <strong>Message:</strong>
+            {{ post.body }}
+          </p>
+
+        </article>
+
+      }
+
+    </div>
+
+  </section>
+</main>
